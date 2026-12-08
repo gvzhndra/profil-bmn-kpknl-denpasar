@@ -201,7 +201,7 @@ svg text{font:600 14px Inter,system-ui,sans-serif;fill:var(--mut)}
 </style>
 </head>
 <body>
-<nav class="nav"><strong>KPKNL Denpasar</strong><a href="#profil">Profil</a><a href="#wilayah">Wilayah</a><a href="#sebaran">Sebaran</a><a href="#satker">Satker</a><a href="#bmn">Data BMN</a><a href="#kl">Top K/L</a><a href="#tren">Tren</a><a href="#mbg">MBG</a><a href="#mobilitas">Mobilitas</a><a href="#bppn">Eks BPPN</a></nav>
+<nav class="nav"><strong>KPKNL Denpasar</strong><a href="#profil">Profil</a><a href="#wilayah">Wilayah</a><a href="#sebaran">Sebaran</a><a href="#satker">Satker</a><a href="#bmn">Data BMN</a><a href="#kl">Top K/L</a><a href="#tren">Tren</a><a href="#pnbp">PNBP</a><a href="#mbg">MBG</a><a href="#mobilitas">Mobilitas</a><a href="#bppn">Eks BPPN</a></nav>
 
 <section class="cover" id="cover">
   <video id="vsawah" src="media/sawah.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
@@ -319,7 +319,16 @@ svg text{font:600 14px Inter,system-ui,sans-serif;fill:var(--mut)}
   <p class="in src">Permohonan: tiket SIMAN yang diselesaikan KPKNL Denpasar (status 11.9.5), dirata-rata per bulan menurut tanggal tiket; 2024 = Juli–Desember (modul mulai dipakai penuh), 2026 = Januari–November.</p>
 </section>
 
-<section class="band alt" id="mbg">
+<section class="band alt" id="pnbp">
+  <div class="in rv"><p class="kick g">Capaian PNBP</p><h2>Penerimaan negara dari pengelolaan BMN, 2025 dan 2026.</h2></div>
+  <div class="in story" style="margin-top:24px">
+    <div class="stick"><div class="fig" id="fig2"><div class="big" id="big2"></div><svg id="svg2"></svg></div></div>
+    <div class="steps" id="steps2"></div>
+  </div>
+  <p class="in src">Sumber: Dashboard PKN Kanwil DJKN Bali dan Nusa Tenggara 2025 dan 2026, lembar KPKNL Denpasar. Realisasi kumulatif dalam Rp miliar; 2026 s.d. November. Pemanfaatan = sewa + KSP/KSPI. Pada sumber, angka s.d. September 2026 sama dengan s.d. Agustus.</p>
+</section>
+
+<section class="band" id="mbg">
   <div class="in">
     <div class="rv"><p class="kick r">Program Makan Bergizi Gratis</p><h2>Enam dapur SPPG di atas BMN Polri dan TNI AU.</h2>
     <p class="lede">KPKNL Denpasar menyetujui penghapusan dan pemanfaatan BMN untuk SPPG, dengan <b>tarif sewa penyesuaian</b> karena sifatnya sosial, sehingga program tetap jalan dan PNBP tetap masuk. <b>Keenamnya kini sudah beroperasi.</b></p></div>
@@ -412,6 +421,11 @@ const perBln=a=>a.map((v,i)=>Math.round(v/bulanP[i]*10)/10), pmf=perBln(nPmf), p
 const pnbp={pmt:[7.42,8.51,5.35,6.19,6.57],pmf:[4.60,7.97,7.96,7.30,7.02],blu:[0.00112,0.02738,3.06,4.42,7.62]};
 const pnbpTot=[12.02,16.51,16.37,17.91,21.21];
 const target25=18.806;
+/* PNBP KPKNL Denpasar, realisasi kumulatif per bulan (Rp miliar), Dashboard PKN Kanwil Bali Nusra */
+const pnbpCum={2025:[0.280,1.919,5.523,8.065,11.736,11.987,12.546,13.843,17.805,19.320,21.213,24.158],2026:[0.642,2.251,4.380,6.163,6.622,8.538,12.685,14.407,14.407,18.173,21.545]};
+const pnbpTarget={2025:18.806,2026:19.5};
+/* komposisi s.d. November (Rp miliar) */
+const pnbpKomp=[['pmf','Pemanfaatan','var(--blue)',7.016,8.355],['pmt','Pemindahtanganan','var(--red)',5.043,7.407],['ramp','Barang rampasan','var(--mut)',1.529,2.004],['blu','BLU','var(--gold)',7.624,3.779]];
 const sppg=[
  {s:'Yanma Polda Bali',loc:'Jl. Plawa, Sumerta Kauh, Denpasar Utara · 1.000 m²',p:100,st:'Sudah beroperasi.',x:625,y:466},
  {s:'Polres Gianyar',loc:'Desa Tampaksiring, Gianyar · 1.000 m²',p:100,st:'Sudah beroperasi.',x:688,y:279},
@@ -538,9 +552,51 @@ const draw=()=>{
   svg.innerHTML=h;
 };
 const ro=new ResizeObserver(draw);ro.observe(fig);
-const stepIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s===e.target));cur=+e.target.dataset.i;draw()}}),{rootMargin:'-45% 0px -45% 0px'});
-document.querySelectorAll('.step').forEach(s=>stepIO.observe(s));
-document.querySelector('.step').classList.add('on');
+const stepIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#steps .step').forEach(s=>s.classList.toggle('on',s===e.target));cur=+e.target.dataset.i;draw()}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('#steps .step').forEach(s=>stepIO.observe(s));
+document.querySelector('#steps .step').classList.add('on');
+
+/* ===== PNBP story ===== */
+const mon=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const sdNov=y=>pnbpCum[y][10], pc=(a,b)=>(b/a-1)*100, sg=v=>(v>=0?'+':'−')+fid(Math.abs(v),1);
+const steps2=[
+ {m:'cum',hl:'2026',k:'Realisasi 2026',h:`Rp${fid(sdNov(2026),2)} miliar sampai November.`,p:`Sudah ${fid(sdNov(2026)/pnbpTarget[2026]*100,1)}% dari target Rp${fid(pnbpTarget[2026],1)} miliar, dengan satu bulan tersisa.`,big:[fid(sdNov(2026)/pnbpTarget[2026]*100,1)+'%','dari target 2026 · s.d. Nov']},
+ {m:'cum',hl:'2025',k:'Realisasi 2025',h:`Ditutup Rp${fid(pnbpCum[2025][11],2)} miliar.`,p:`Setara ${fid(pnbpCum[2025][11]/pnbpTarget[2025]*100,1)}% dari target Rp${fid(pnbpTarget[2025],3)} miliar. Desember menyumbang Rp${fid(pnbpCum[2025][11]-pnbpCum[2025][10],2)} miliar, terbesar dari BLU.`,big:[fid(pnbpCum[2025][11]/pnbpTarget[2025]*100,1)+'%','dari target 2025']},
+ {m:'cum',hl:'both',k:'Periode yang sama',h:'Sedikit di atas tahun lalu.',p:`Januari–November 2026: Rp${fid(sdNov(2026),2)} miliar, dibanding Rp${fid(sdNov(2025),2)} miliar pada periode yang sama 2025. Targetnya pun naik dari Rp${fid(pnbpTarget[2025],1)} menjadi Rp${fid(pnbpTarget[2026],1)} miliar.`,big:[sg(pc(sdNov(2025),sdNov(2026)))+'%','s.d. Nov 2026 vs 2025']},
+ {m:'komp',hl:'pmf',k:'Pemanfaatan',h:'Pemanfaatan dan pemindahtanganan naik.',p:`Pemanfaatan (sewa dan KSP) naik ${fid(pc(7.016,8.355),0)}%, pemindahtanganan naik ${fid(pc(5.043,7.407),0)}%, dibanding periode yang sama 2025.`,big:[sg(pc(7.016,8.355))+'%','PNBP pemanfaatan · s.d. Nov']},
+ {m:'komp',hl:'blu',k:'Pendapatan BLU',h:'BLU lebih rendah dari 2025.',p:`Rp${fid(3.779,2)} miliar s.d. November 2026, dibanding Rp${fid(7.624,2)} miliar pada periode yang sama 2025. Kenaikan pemanfaatan dan pemindahtanganan menutup selisih ini.`,big:[sg(pc(7.624,3.779))+'%','pendapatan BLU · s.d. Nov']}];
+$('steps2').innerHTML=steps2.map((s,i)=>`<div class="step" data-i="${i}"><p class="kick g">${s.k}</p><h3>${s.h}</h3><p>${s.p}</p></div>`).join('');
+let cur2=0;const svg2=$('svg2'),fig2=$('fig2');
+const draw2=()=>{
+  const st=steps2[cur2],W=fig2.clientWidth,H=fig2.clientHeight,sm=W<500,L=34,R=sm?40:64,T=118,B=34,iw=W-L-R,ih=H-T-B;
+  $('big2').innerHTML=`${st.big[0]}<small>${st.big[1]}</small>`;
+  let h='';
+  if(st.m==='cum'){
+    const x=i=>L+i*iw/11,y=v=>T+ih*(1-v/25);
+    [0,5,10,15,20,25].forEach(v=>h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`);
+    mon.forEach((m,i)=>{if(!sm||i%2===0)h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${m}</text>`});
+    if(sm)h+=`<line x1="${L+160}" x2="${L+180}" y1="${T-24}" y2="${T-24}" stroke="var(--mut)" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${L+186}" y="${T-19}" style="font-size:11px;fill:var(--mut)">target</text>`;
+    [['2025','var(--mut)'],['2026','var(--gold)']].forEach(([yr,c],j)=>{const d=pnbpCum[yr],on=st.hl==='both'||st.hl===yr,op=on?1:.2;
+      const ty=y(pnbpTarget[yr]);
+      if(on)h+=`<line x1="${L}" x2="${W-R}" y1="${ty}" y2="${ty}" stroke="${c}" stroke-dasharray="6 5" stroke-width="1.5"/>`+(sm?'':`<text x="${W-R+6}" y="${ty+(yr==='2026'?-2:12)}" style="fill:${c};font-size:12px">target ${yr}</text>`);
+      h+=`<path d="${curve(d.map((v,i)=>[x(i),y(v)]))}" fill="none" stroke="${c}" stroke-width="${on?4:2.5}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+      const n=d.length-1;h+=d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${on&&i===n?6:on?3.5:2.5}" fill="${c}" stroke="var(--bg2)" stroke-width="2" opacity="${op}"/>`).join('');
+      if(on)h+=`<text x="${x(n)-10}" y="${y(d[n])-12}" text-anchor="end" style="fill:${c};font-weight:700">${fid(d[n],2)}</text>`;
+      const lx=L+j*(sm?80:120);h+=`<rect x="${lx}" y="${T-30}" width="12" height="12" rx="6" fill="${c}" opacity="${op}"/><text x="${lx+18}" y="${T-19}" style="font-size:${sm?11:13}px;opacity:${on?1:.5}">${yr}</text>`;});
+  }else{
+    const max=10,lw=sm?0:132,x0=L-34+lw,bw=W-R-x0,x=v=>x0+bw*v/max,rh=(ih+10)/pnbpKomp.length,bh=Math.min(18,rh*.28);
+    pnbpKomp.forEach(([k,n,c,a,b],i)=>{const on=st.hl===k,op=on?1:.3,yy=T+10+i*rh+(sm?18:0);
+      h+=`<text x="${L-34}" y="${sm?yy-7:yy+bh+5}" style="font-size:${sm?12:14}px;font-weight:${on?700:500};opacity:${on?1:.6}">${n}</text>`;
+      [[a,'2025',.45],[b,'2026',1]].forEach(([v,yr,o],j)=>{const by=yy+j*(bh+6);
+        h+=`<rect x="${x0}" y="${by}" width="${Math.max(2,x(v)-x0)}" height="${bh}" rx="4" fill="${c}" opacity="${op*o}"/><text x="${x(v)+6}" y="${by+bh-4}" style="font-size:${sm?11:12}px;opacity:${on?1:.55}">${fid(v,2)}${j||sm?'':' · 2025'}${j&&!sm?' · 2026':''}</text>`});});
+    h+=`<text x="${x0}" y="${T-19}" style="font-size:${sm?11:13}px;fill:var(--mut)">${sm?'Rp miliar, Jan–Nov · pudar 2025, tegas 2026':'Rp miliar, Januari–November · pudar = 2025, tegas = 2026'}</text>`;
+  }
+  svg2.innerHTML=h;
+};
+new ResizeObserver(draw2).observe(fig2);
+const stepIO2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#steps2 .step').forEach(s=>s.classList.toggle('on',s===e.target));cur2=+e.target.dataset.i;draw2()}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('#steps2 .step').forEach(s=>stepIO2.observe(s));
+document.querySelector('#steps2 .step').classList.add('on');
 
 /* ===== count-up & reveal ===== */
 const fmt=(v,f)=>f==='t1'?fid(v,1):f==='t2'?fid(v,2):f==='jt'?fid(v/1e6,2):fid(Math.round(v));
