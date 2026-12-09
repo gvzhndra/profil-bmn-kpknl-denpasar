@@ -325,7 +325,7 @@ svg text{font:600 14px Inter,system-ui,sans-serif;fill:var(--mut)}
     <div class="stick"><div class="fig" id="fig2"><div class="big" id="big2"></div><svg id="svg2"></svg></div></div>
     <div class="steps" id="steps2"></div>
   </div>
-  <p class="in src">Sumber: Dashboard PKN Kanwil DJKN Bali dan Nusa Tenggara 2025 dan 2026, lembar KPKNL Denpasar. Realisasi kumulatif dalam Rp miliar; 2026 s.d. November. Pemanfaatan = sewa + KSP/KSPI. Pada sumber, angka s.d. September 2026 sama dengan s.d. Agustus.</p>
+  <p class="in src">Sumber: Dashboard PKN Kanwil DJKN Bali dan Nusa Tenggara 2025 dan 2026, lembar KPKNL Denpasar. Realisasi kumulatif dalam Rp miliar; 2026 s.d. November. Pada sumber, angka s.d. September 2026 sama dengan s.d. Agustus.</p>
 </section>
 
 <section class="band" id="mbg">
@@ -424,8 +424,6 @@ const target25=18.806;
 /* PNBP KPKNL Denpasar, realisasi kumulatif per bulan (Rp miliar), Dashboard PKN Kanwil Bali Nusra */
 const pnbpCum={2025:[0.280,1.919,5.523,8.065,11.736,11.987,12.546,13.843,17.805,19.320,21.213,24.158],2026:[0.642,2.251,4.380,6.163,6.622,8.538,12.685,14.407,14.407,18.173,21.545]};
 const pnbpTarget={2025:18.806,2026:19.5};
-/* komposisi s.d. November (Rp miliar) */
-const pnbpKomp=[['pmf','Pemanfaatan','var(--blue)',7.016,8.355],['pmt','Pemindahtanganan','var(--red)',5.043,7.407],['ramp','Barang rampasan','var(--mut)',1.529,2.004],['blu','BLU','var(--gold)',7.624,3.779]];
 const sppg=[
  {s:'Yanma Polda Bali',loc:'Jl. Plawa, Sumerta Kauh, Denpasar Utara · 1.000 m²',p:100,st:'Sudah beroperasi.',x:625,y:466},
  {s:'Polres Gianyar',loc:'Desa Tampaksiring, Gianyar · 1.000 m²',p:100,st:'Sudah beroperasi.',x:688,y:279},
@@ -562,9 +560,7 @@ const sdNov=y=>pnbpCum[y][10], pc=(a,b)=>(b/a-1)*100, sg=v=>(v>=0?'+':'−')+fid
 const steps2=[
  {m:'cum',hl:'2026',k:'Realisasi 2026',h:`Rp${fid(sdNov(2026),2)} miliar sampai November.`,p:`Sudah ${fid(sdNov(2026)/pnbpTarget[2026]*100,1)}% dari target Rp${fid(pnbpTarget[2026],1)} miliar, dengan satu bulan tersisa.`,big:[fid(sdNov(2026)/pnbpTarget[2026]*100,1)+'%','dari target 2026 · s.d. Nov']},
  {m:'cum',hl:'2025',k:'Realisasi 2025',h:`Ditutup Rp${fid(pnbpCum[2025][11],2)} miliar.`,p:`Setara ${fid(pnbpCum[2025][11]/pnbpTarget[2025]*100,1)}% dari target Rp${fid(pnbpTarget[2025],3)} miliar. Desember menyumbang Rp${fid(pnbpCum[2025][11]-pnbpCum[2025][10],2)} miliar, terbesar dari BLU.`,big:[fid(pnbpCum[2025][11]/pnbpTarget[2025]*100,1)+'%','dari target 2025']},
- {m:'cum',hl:'both',k:'Periode yang sama',h:'Sedikit di atas tahun lalu.',p:`Januari–November 2026: Rp${fid(sdNov(2026),2)} miliar, dibanding Rp${fid(sdNov(2025),2)} miliar pada periode yang sama 2025. Targetnya pun naik dari Rp${fid(pnbpTarget[2025],1)} menjadi Rp${fid(pnbpTarget[2026],1)} miliar.`,big:[sg(pc(sdNov(2025),sdNov(2026)))+'%','s.d. Nov 2026 vs 2025']},
- {m:'komp',hl:'pmf',k:'Pemanfaatan',h:'Pemanfaatan dan pemindahtanganan naik.',p:`Pemanfaatan (sewa dan KSP) naik ${fid(pc(7.016,8.355),0)}%, pemindahtanganan naik ${fid(pc(5.043,7.407),0)}%, dibanding periode yang sama 2025.`,big:[sg(pc(7.016,8.355))+'%','PNBP pemanfaatan · s.d. Nov']},
- {m:'komp',hl:'blu',k:'Pendapatan BLU',h:'BLU lebih rendah dari 2025.',p:`Rp${fid(3.779,2)} miliar s.d. November 2026, dibanding Rp${fid(7.624,2)} miliar pada periode yang sama 2025. Kenaikan pemanfaatan dan pemindahtanganan menutup selisih ini.`,big:[sg(pc(7.624,3.779))+'%','pendapatan BLU · s.d. Nov']}];
+ {m:'cum',hl:'both',k:'Periode yang sama',h:'Sedikit di atas tahun lalu.',p:`Januari–November 2026: Rp${fid(sdNov(2026),2)} miliar, dibanding Rp${fid(sdNov(2025),2)} miliar pada periode yang sama 2025. Targetnya pun naik dari Rp${fid(pnbpTarget[2025],1)} menjadi Rp${fid(pnbpTarget[2026],1)} miliar.`,big:[sg(pc(sdNov(2025),sdNov(2026)))+'%','s.d. Nov 2026 vs 2025']},];
 $('steps2').innerHTML=steps2.map((s,i)=>`<div class="step" data-i="${i}"><p class="kick g">${s.k}</p><h3>${s.h}</h3><p>${s.p}</p></div>`).join('');
 let cur2=0;const svg2=$('svg2'),fig2=$('fig2');
 const draw2=()=>{
@@ -583,13 +579,6 @@ const draw2=()=>{
       const n=d.length-1;h+=d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${on&&i===n?6:on?3.5:2.5}" fill="${c}" stroke="var(--bg2)" stroke-width="2" opacity="${op}"/>`).join('');
       if(on)h+=`<text x="${x(n)-10}" y="${y(d[n])-12}" text-anchor="end" style="fill:${c};font-weight:700">${fid(d[n],2)}</text>`;
       const lx=L+j*(sm?80:120);h+=`<rect x="${lx}" y="${T-30}" width="12" height="12" rx="6" fill="${c}" opacity="${op}"/><text x="${lx+18}" y="${T-19}" style="font-size:${sm?11:13}px;opacity:${on?1:.5}">${yr}</text>`;});
-  }else{
-    const max=10,lw=sm?0:132,x0=L-34+lw,bw=W-R-x0,x=v=>x0+bw*v/max,rh=(ih+10)/pnbpKomp.length,bh=Math.min(18,rh*.28);
-    pnbpKomp.forEach(([k,n,c,a,b],i)=>{const on=st.hl===k,op=on?1:.3,yy=T+10+i*rh+(sm?18:0);
-      h+=`<text x="${L-34}" y="${sm?yy-7:yy+bh+5}" style="font-size:${sm?12:14}px;font-weight:${on?700:500};opacity:${on?1:.6}">${n}</text>`;
-      [[a,'2025',.45],[b,'2026',1]].forEach(([v,yr,o],j)=>{const by=yy+j*(bh+6);
-        h+=`<rect x="${x0}" y="${by}" width="${Math.max(2,x(v)-x0)}" height="${bh}" rx="4" fill="${c}" opacity="${op*o}"/><text x="${x(v)+6}" y="${by+bh-4}" style="font-size:${sm?11:12}px;opacity:${on?1:.55}">${fid(v,2)}${j||sm?'':' · 2025'}${j&&!sm?' · 2026':''}</text>`});});
-    h+=`<text x="${x0}" y="${T-19}" style="font-size:${sm?11:13}px;fill:var(--mut)">${sm?'Rp miliar, Jan–Nov · pudar 2025, tegas 2026':'Rp miliar, Januari–November · pudar = 2025, tegas = 2026'}</text>`;
   }
   svg2.innerHTML=h;
 };
